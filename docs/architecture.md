@@ -5,14 +5,14 @@
 | Komponente | Verantwortung |
 |---|---|
 | **Reverse Proxy (Coolify: Caddy/Traefik)** | Einziger Einstiegspunkt (`:80/:443`), Auto-HTTPS, Routing (`/`, `/api/*`, Grafana), ungepuffertes SSE. |
-| **Express.js API (TS, Zod, Pino)** | REST-API (`POST/GET /api/jobs`, `cancel`, `workers`, `keys`), API-Key-Auth (SHA-256), Zod-Validierung, SSE-Streams, `/metrics`. |
+| **Express.js API (TS, Zod, Pino)** | REST-API (`POST/GET /api/jobs`, `cancel`, `workers`, `keys`, Admin-Metrik-Abfrage von Prometheus), API-Key-Auth (SHA-256), Zod-Validierung, SSE-Streams, `/metrics`. |
 | **Core Domain (`packages/core`)** | Infrastrukturfreie Logik (State Machine, Retry-Policy, Prioritäten, Job-Registry) für schnelles Vitest-TDD. |
 | **PostgreSQL + Drizzle ORM** | Source of Truth für `jobs`, `job_logs`, `workers` und `api_keys`. |
 | **Outbox Dispatcher (Node.js)** | Holt `pending`-Jobs per `FOR UPDATE SKIP LOCKED` aus PostgreSQL, legt sie mit `jobId` in BullMQ ab und setzt `queued`. |
 | **Redis + BullMQ** | Prioritäts-/Delay-/Cron-Queues, Retries/DLQ, Pub/Sub (Live-Events & Cancel) und Worker-Heartbeats (TTL). |
 | **Worker Pool (`1..N` Container)** | Zieht Jobs aus BullMQ, führt Handler mit Timeout & `AbortSignal` aus, meldet Progress/Logs/Heartbeats, speichert Ergebnisse in PostgreSQL. |
 | **Health Monitor** | Erkennt ausgefallene Worker über abgelaufene Heartbeat-TTLs und löst Stalled-Job-Recovery aus. |
-| **Monitoring & UI** | **Pino** (JSON-Logs), **Prometheus + Grafana** (Metriken/Benchmarks), schlankes **React-Dashboard** (Realtime-Cockpit via SSE). |
+| **Monitoring & UI** | **Pino** (JSON-Logs), **Prometheus + cAdvisor + Grafana** (Metriken/Benchmarks), schlankes **React Admin-Dashboard** (Server-Load, Queue, Worker & Live-Logs via API/SSE). |
 
 ---
 
@@ -40,6 +40,7 @@ flowchart TB
 
     PROM["Prometheus + cAdvisor"] -.->|"Scrape /metrics"| API
     PROM -.->|"Scrape Metriken"| WORKER
+    API -.->|"Query Server-Load & Metriken (Admin-API)"| PROM
     PROM --> GRAF
 ```
 
