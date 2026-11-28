@@ -6,13 +6,15 @@ Backend-first Plattform zur verteilten, asynchronen Verarbeitung von Hintergrund
 
 ```text
 ├── docs/              # Anforderungen, Architektur & Datenmodell
+├── drizzle/           # Generierte SQL-Migrationen
 ├── infra/             # Prometheus-Konfiguration
 ├── src/
 │   ├── api/           # Express App & Routen
 │   ├── config/        # Zod Environment-Validation
 │   ├── core/          # Infrastrukturfreie Domain-Logik (TDD)
+│   ├── db/            # Drizzle Schema, Client, Migrationen & Repositories
 │   └── server.ts      # API-Entrypoint
-└── tests/             # Vitest Unit- & API-Tests
+└── tests/             # Vitest Unit- & Integrationstests
 ```
 
 ## Setup & Befehle
@@ -20,11 +22,14 @@ Backend-first Plattform zur verteilten, asynchronen Verarbeitung von Hintergrund
 ```bash
 cp .env.example .env
 npm install
-npm run dev        # Entwicklungsserver starten (tsx watch)
-npm test           # Vitest Tests ausführen
-npm run lint       # ESLint prüfen
-npm run typecheck  # TypeScript prüfen
-npm run build      # Nach dist/ bauen
+npm run dev              # Entwicklungsserver starten (tsx watch)
+npm test                 # Unit-Tests ohne externe Dienste
+npm run test:integration # DB-Repository-Tests (benötigt PostgreSQL)
+npm run db:generate      # SQL-Migration aus Drizzle-Schema erzeugen
+npm run db:migrate       # Migrationen auf DATABASE_URL anwenden
+npm run lint             # ESLint prüfen
+npm run typecheck        # TypeScript prüfen
+npm run build            # Nach dist/ bauen
 ```
 
 ## Docker (Dev & Production)
