@@ -6,6 +6,7 @@ Backend-first Plattform zur verteilten, asynchronen Verarbeitung von Hintergrund
 
 ```text
 ├── docs/              # Anforderungen, Architektur & Datenmodell
+├── infra/             # Prometheus-Konfiguration
 ├── src/
 │   ├── api/           # Express App & Routen
 │   ├── config/        # Zod Environment-Validation
@@ -24,4 +25,17 @@ npm test           # Vitest Tests ausführen
 npm run lint       # ESLint prüfen
 npm run typecheck  # TypeScript prüfen
 npm run build      # Nach dist/ bauen
+```
+
+## Docker (Dev & Production)
+
+```bash
+# Dev: nur PostgreSQL & Redis für lokale Entwicklung
+docker compose -f docker-compose.dev.yml up -d postgres redis
+
+# Dev: gesamter Stack inkl. API mit Hot Reload
+docker compose -f docker-compose.dev.yml up --build
+
+# Production (VPS / Coolify): API, PostgreSQL, Redis, Prometheus, Grafana
+docker compose up -d --build
 ```
