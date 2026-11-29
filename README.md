@@ -11,7 +11,7 @@ Backend-first Plattform zur verteilten, asynchronen Verarbeitung von Hintergrund
 ├── src/
 │   ├── api/           # Express App & Routen
 │   ├── config/        # Zod Environment-Validation
-│   ├── core/          # Infrastrukturfreie Domain-Logik (TDD)
+│   ├── core/          # Infrastrukturfreie Domain-Logik (Job-Registry & Handler, TDD)
 │   ├── db/            # Drizzle Schema, Client, Migrationen & Repositories
 │   └── server.ts      # API-Entrypoint
 └── tests/             # Vitest Unit- & Integrationstests
