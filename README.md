@@ -13,6 +13,7 @@ Backend-first Plattform zur verteilten, asynchronen Verarbeitung von Hintergrund
 │   ├── config/        # Zod Environment-Validation
 │   ├── core/          # Infrastrukturfreie Domain-Logik (TDD)
 │   ├── db/            # Drizzle Schema, Client, Migrationen & Repositories
+│   ├── queue/         # Redis/BullMQ Queue, Outbox-Dispatcher & Worker-Consumer
 │   └── server.ts      # API-Entrypoint
 └── tests/             # Vitest Unit- & Integrationstests
 ```
@@ -24,7 +25,7 @@ cp .env.example .env
 npm install
 npm run dev              # Entwicklungsserver starten (tsx watch)
 npm test                 # Unit-Tests ohne externe Dienste
-npm run test:integration # DB-Repository-Tests (benötigt PostgreSQL)
+npm run test:integration # DB- & Redis/BullMQ-Integrationstests (benötigt Postgres & Redis)
 npm run db:generate      # SQL-Migration aus Drizzle-Schema erzeugen
 npm run db:migrate       # Migrationen auf DATABASE_URL anwenden
 npm run lint             # ESLint prüfen
