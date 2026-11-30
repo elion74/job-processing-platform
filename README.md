@@ -45,3 +45,10 @@ docker compose -f docker-compose.dev.yml up --build
 # Production (VPS / Coolify): API, PostgreSQL, Redis, Prometheus, Grafana
 docker compose up -d --build
 ```
+
+## REST-API (Jobs)
+
+- `GET /health` – Healthcheck
+- `POST /api/jobs` – Job erstellen (`202 Accepted`, optional `Idempotency-Key`-Header oder `idempotencyKey` im Body → Replay liefert `200 OK`)
+- `GET /api/jobs` – Jobs auflisten (Filter: `status`, `type`, `limit`, `offset`)
+- `GET /api/jobs/:id` – Job inkl. `events`-Historie abrufen (`404` wenn unbekannt, `400` bei ungültiger UUID)
